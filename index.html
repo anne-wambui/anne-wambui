@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A minimalist to-do application with categories">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>To-Do</h1>
+        </header>
+
+        <main>
+            <section class="add-task-section">
+                <form id="task-form" class="task-form">
+                    <div class="form-group">
+                        <label for="task-input" class="sr-only">Task description</label>
+                        <input 
+                            type="text" 
+                            id="task-input" 
+                            placeholder="Add a new task..." 
+                            required
+                            aria-label="Task description"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="category-select" class="sr-only">Select category</label>
+                        <select id="category-select" aria-label="Task category">
+                            <option value="Home">Home</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <span id="submit-text">Add Task</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="categories-section">
+                <div class="category-container" data-category="Home">
+                    <div class="category-header">
+                        <h2>Home</h2>
+                        <span class="task-count" id="count-Home">0</span>
+                    </div>
+                    <ul class="task-list" id="tasks-Home" aria-label="Home tasks"></ul>
+                </div>
+
+                <div class="category-container" data-category="Work">
+                    <div class="category-header">
+                        <h2>Work</h2>
+                        <span class="task-count" id="count-Work">0</span>
+                    </div>
+                    <ul class="task-list" id="tasks-Work" aria-label="Work tasks"></ul>
+                </div>
+
+                <div class="category-container" data-category="Personal">
+                    <div class="category-header">
+                        <h2>Personal</h2>
+                        <span class="task-count" id="count-Personal">0</span>
+                    </div>
+                    <ul class="task-list" id="tasks-Personal" aria-label="Personal tasks"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
